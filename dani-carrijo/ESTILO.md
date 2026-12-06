@@ -154,6 +154,17 @@ As linhas onduladas do manual são fios de cabelo abstratos. Nunca uma raiz dese
 
 Mesmo esqueleto, enquadrando o rosto no 9:16 a partir do 4K (sobra resolução). Primeiro quadro com título que faz sentido sozinho.
 
+### C. Anúncio (Reels pago, 20 a 35 s)
+
+Um take vertical da Dani falando direto, terminando numa chamada ("clique aqui embaixo").
+
+1. **0 a 3 s:** gancho em título grande (Libre Caslon Bold caixa alta, 104 px, uma palavra em itálico terracota) na faixa do meio, sobre o vídeo escurecido de baixo pra cima. Sem legenda enquanto o gancho está na tela.
+2. **Corpo:** troca de plano a cada ~2,5 s (aberto 1,00 · médio 1,12 · fechado até 1,26). Painel de lista ou de número quando ela enumera ou dá um dado, na faixa do meio (acima da legenda, abaixo do rosto). Com painel na tela, zoom no máximo 1,12.
+3. **Chamada:** pílula Vinho com ponto terracota pulsando e seta ↓ apontando pro botão do anúncio, enquanto ela fala a chamada.
+4. **Fechamento:** transição de ondas e cartela Vinho de 2,4 s: "Sua raiz merece atenção.", logo empilhado, @ e `TERAPIA CAPILAR · ARAGUARI`.
+
+Layout 1080x1920: legenda a partir de y 1262, 50 px (destaque 58 px na caixinha Vinho), largura de x 60 a 940. Painéis com a base em y 1230, largura 760 px. Logo do canto em x ≤ 940, y 236. Tudo dentro da zona segura (x 60 a 940, y 220 a 1500).
+
 ## 6. Nunca fazer
 
 - Qualquer coisa verde + rose (é a Beauty Therapy) ou logo do salão.
@@ -173,6 +184,7 @@ Mesmo esqueleto, enquadrando o rosto no 9:16 a partir do 4K (sobra resolução).
 - **YouTube:** 1920x1080, 30 fps, H.264 + AAC, BT.709. Margem segura de 96 px nas laterais e 72 px em cima e embaixo.
 - **Reels:** 1080x1920, 30 fps, H.264 + AAC, BT.709. Zona segura: x de 60 a 940, y de 220 a 1500.
 - Bruto do iPhone em HDR: converter pra SDR com a conversão da própria Apple antes de montar. (O bruto de 23/out já veio em SDR, 4K 60 fps.)
+- Sem Mac à mão, o HDR (HLG) vira SDR com tone-mapping hable no FFmpeg, com dither e saturação a 93%. Conferir a pele contra o original.
 - Entrega em `dani-carrijo/renders/<projeto>.mp4`.
 
 ## 8. Referências
@@ -193,3 +205,4 @@ Mesmo esqueleto, enquadrando o rosto no 9:16 a partir do 4K (sobra resolução).
 - 23/out/2026 · ep. 01 · Victor aprovou a edição e pediu pra cortar o respiro do começo dos takes: o primeiro tinha 1,4 s de silêncio e outros cinco tinham entre 0,3 e 0,9 s. Agora todo take começa rente à fala.
 - 23/out/2026 · ep. 01 · feedback de que a legenda estava grande demais: caiu de 50 px pra 40 px (ênfase de 58 pra 47 px). Só a legenda mudou; painéis, rótulos e cartelas ficaram como estavam.
 - 23/out/2026 · ep. 01 · Feedback: legenda grande demais e com caixa pesada. Caiu de 50 pra 42 px, subiu de 84 pra 132 px da base, o texto branco perdeu a caixa (ficou só sombra fraca) e a caixinha Vinho ficou só na palavra de destaque.
+- 06/dez/2026 · 4 anúncios de dezembro · Criada a receita de anúncio vertical (gancho, painéis na faixa do meio, pílula de chamada, cartela final). Primeiro bruto em HDR: convertido no FFmpeg.

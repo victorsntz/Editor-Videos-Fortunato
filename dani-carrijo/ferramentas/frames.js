@@ -13,8 +13,8 @@ const fs = require('fs'), path = require('path');
     for (let f = Math.round(a * fps); f < Math.round(b * fps); f++) { times.push(f / fps); names.push(f); }
   } else { times = rest[0].split(',').map(Number); names = times.map((_, i) => i); }
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
-  await page.goto('file://' + path.resolve(__dirname, 'overlay.html'));
+  const page = await browser.newPage({ viewport: { width: +(process.env.W || 1920), height: +(process.env.H || 1080) } });
+  await page.goto('file://' + path.resolve(__dirname, process.env.PAGE || 'overlay.html'));
   await page.evaluate(ev => window.build(ev), events);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
