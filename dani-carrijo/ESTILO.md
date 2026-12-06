@@ -206,3 +206,4 @@ Layout 1080x1920: legenda a partir de y 1262, 50 px (destaque 58 px na caixinha 
 - 23/out/2026 · ep. 01 · feedback de que a legenda estava grande demais: caiu de 50 px pra 40 px (ênfase de 58 pra 47 px). Só a legenda mudou; painéis, rótulos e cartelas ficaram como estavam.
 - 23/out/2026 · ep. 01 · Feedback: legenda grande demais e com caixa pesada. Caiu de 50 pra 42 px, subiu de 84 pra 132 px da base, o texto branco perdeu a caixa (ficou só sombra fraca) e a caixinha Vinho ficou só na palavra de destaque.
 - 06/dez/2026 · 4 anúncios de dezembro · Criada a receita de anúncio vertical (gancho, painéis na faixa do meio, pílula de chamada, cartela final). Primeiro bruto em HDR: convertido no FFmpeg.
+- 06/dez/2026 · anúncios C e D · O começo do arquivo tinha um estalo baixinho que enganava o detector de voz e deixava meio segundo de silêncio. No início do take, o detector agora só aceita som com pelo menos 20% da força da fala.

@@ -14,9 +14,11 @@ def snap(x, lo, hi):
     if hi <= lo: return x
     i0, i1 = int(lo*100), int(hi*100) + 1
     return (i0 + int(np.argmin(E[i0:i1]))) / 100
-def onset(a, b):
+THR0 = fl + 0.20 * (pk - fl)          # começo do take: mais exigente, porque o arquivo às vezes abre com um estalo baixinho
+def onset(a, b, thr=None):
+    thr = THR if thr is None else thr
     i0, i1 = int(a*100), min(int(b*100), len(E) - 3)
-    return next((i/100 for i in range(i0, i1) if (E[i:i+3] > THR).all()), None)
+    return next((i/100 for i in range(i0, i1) if (E[i:i+3] > thr).all()), None)
 def offset(a, b):
     """último instante com voz antes de b (o Whisper às vezes estica a última palavra)"""
     i0, i1 = int(a*100), min(int(b*100), len(E) - 3)
@@ -36,7 +38,7 @@ for r in runs:
     I, J = ws.index(r[0]), ws.index(r[-1])
     prev_e = ws[I-1]['e'] if I else 0; next_s = ws[J+1]['s'] if J+1 < len(ws) else len(E)/100
     s0 = snap(max(0, r[0]['s'] - PRE), prev_e, r[0]['s'])
-    on = onset(s0, s0 + 2.0)
+    on = onset(s0, s0 + 2.0, THR0 if I == 0 else None)
     if on is not None and on - 0.06 - s0 > 0.10: s0 = round(on - 0.06, 2)
     s1 = snap(r[-1]['e'] + POST, r[-1]['e'] - 0.04, next_s)
     if J + 1 == len(ws):                                   # fim do take: corta rente ao fim da voz
