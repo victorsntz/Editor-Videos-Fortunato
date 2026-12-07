@@ -49,7 +49,8 @@ if X in ('d', 'd_form'):
                   'items': [{'t': c(5) + 0.5, 'title': 'Queda'}, {'t': c(6) + 0.05, 'title': 'Afinamento'},
                             {'t': c(6) + 0.8, 'title': 'Coceira'}, {'t': c(7) + 0.2, 'title': 'Descamação'}]})
     # a câmera mostra a tela com a raiz ampliada (trecho 4 do corte): nada de painel por cima, só uma etiqueta no alto
-    pecas.append({'type': 'chapter', 'start': E['segments'][3]['t0'] + 0.25, 'end': E['segments'][4]['t0'] - 0.2, 'n': '', 'label': 'Primeiro passo · sua raiz ampliada'})
+    _br = [g for g in E['segments'] if g['clip'] == 'd_23A9' and g['in'] >= 17.0 and g['out'] <= 26.5]
+    pecas.append({'type': 'chapter', 'start': _br[0]['t0'] + 0.25, 'end': _br[-1]['t0'] + _br[-1]['out'] - _br[-1]['in'] - 0.2, 'n': '', 'label': 'Primeiro passo · sua raiz ampliada'})
 t_cta, cta_txt = CTA[X]
 pecas.append({'type': 'cta', 'start': t_cta + 0.1, 'end': SE + 0.1, 'text': cta_txt})
 
@@ -67,8 +68,9 @@ for t in sorted([cap['s'] for cap in C] + cuts[1:]):
     if t - ultimo >= 1.9 and prox - t >= 1.3 and not dentro(t):
         marcas.add(t); ultimo = t
 marcas = sorted(marcas)
-seg0 = [g['t0'] for g in E['segments']]
-broll = (seg0[3], seg0[4]) if X in ('d', 'd_form') else None
+# trecho em que a câmera mostra a tela com a raiz (no bruto do D, de 17,07 s a 26,40 s)
+br = [g for g in E['segments'] if g['clip'] == 'd_23A9' and g['in'] >= 17.0 and g['out'] <= 26.5]
+broll = (br[0]['t0'], br[-1]['t0'] + br[-1]['out'] - br[-1]['in']) if br else None
 shots = []
 for i, a in enumerate(marcas):
     b = marcas[i+1] if i + 1 < len(marcas) else max(DUR, WIPE_MID + 0.1)

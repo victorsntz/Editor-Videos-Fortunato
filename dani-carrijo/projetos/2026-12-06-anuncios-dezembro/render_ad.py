@@ -72,7 +72,8 @@ wav = f'{S}/audio_{X}.wav'
 args = ['ffmpeg', '-v', 'error', '-y']; f = []
 for i, g in enumerate(E['segments']):
     d = round(g['out'] - g['in'], 3)
-    args += ['-ss', str(g['in']), '-t', str(d), '-i', f"{B}/{g['clip']}.mov"]
+    limpo = f"{S}/limpo/{g['clip']}.wav"     # áudio com chiado tratado (C e D), quando existir
+    args += ['-ss', str(g['in']), '-t', str(d), '-i', limpo if os.path.exists(limpo) else f"{B}/{g['clip']}.mov"]
     f.append(f"[{i}:a]aresample=48000,afade=t=in:d=0.012,afade=t=out:st={d-0.015:.3f}:d=0.015[a{i}]")
 n = len(E['segments'])
 f.append(''.join(f'[a{i}]' for i in range(n)) + f'concat=n={n}:v=0:a=1,highpass=f=70,loudnorm=I=-14:TP=-1.2:LRA=9,apad=whole_dur={END:.3f}[a]')
@@ -85,7 +86,8 @@ enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_f
     '-movflags', '+faststart', '-shortest', OUT], stdin=subprocess.PIPE)
 NTOT = round(END * FPS); nfr = 0
 for gi, g in enumerate(E['segments']):
-    N0 = round(g['t0'] * FPS); N1 = round((g['t0'] + g['out'] - g['in']) * FPS) if gi + 1 < len(E['segments']) else round(DUR * FPS)
+    # o fim de um trecho é o começo do seguinte, com a mesma conta de quadro da troca de plano (sem diferença de arredondamento)
+    N0 = round(g['t0'] * FPS); N1 = round(E['segments'][gi+1]['t0'] * FPS) if gi + 1 < len(E['segments']) else round(DUR * FPS)
     dec = decode(g['clip'], g['in'] + (N0 / FPS - g['t0']), N1 - N0); last = None
     for k in range(N0, N1):
         buf = dec.stdout.read(W * H * 3)

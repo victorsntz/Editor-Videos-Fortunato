@@ -168,6 +168,10 @@ Um take vertical da Dani falando direto, terminando numa chamada ("clique aqui e
 
 **Sem marca d'água** (logo do canto) no anúncio.
 
+**Decupagem:** as pausas são medidas na voz, não no texto da transcrição (o Whisper estica as palavras por cima do silêncio e esconde as pausas). Toda pausa de 0,28 s ou mais vira 0,16 s, cortando no meio do silêncio. As pausas curtas ficam, porque dão respiro natural.
+
+**Áudio:** quando o bruto tem chiado de fundo (piso de ruído perto de -42 dB), passa redução de ruído em duas camadas (afftdn com acompanhamento do ruído) e um corte abaixo de 75 Hz. Conferir depois, transcrevendo de novo, se a fala continua nítida.
+
 **Corte:** toda emenda tem troca de plano **no mesmo quadro** do corte (um quadro de atraso parece que o vídeo travou). Se o bruto já vier editado (arquivo `copy_…`), os cortes que existem dentro dele também viram emenda. O fim de cada trecho sai da voz, nunca antes da última sílaba.
 
 Tudo dentro da zona segura (x 60 a 940 pros textos, y 220 a 1500).
@@ -215,3 +219,4 @@ Tudo dentro da zona segura (x 60 a 940 pros textos, y 220 a 1500).
 - 06/dez/2026 · 4 anúncios de dezembro · Criada a receita de anúncio vertical (gancho, painéis na faixa do meio, pílula de chamada, cartela final). Primeiro bruto em HDR: convertido no FFmpeg.
 - 06/dez/2026 · anúncios C e D · O começo do arquivo tinha um estalo baixinho que enganava o detector de voz e deixava meio segundo de silêncio. No início do take, o detector agora só aceita som com pelo menos 20% da força da fala.
 - 07/dez/2026 · anúncios de dezembro · Victor achou os cortes truncados e as peças fora de sinergia com a legenda. Mudou: tudo centralizado, sem marca d'água, legenda inteira na caixa Vinho (fundo claro), peças menores entre o pescoço e o umbigo, zoom só até 1,13, enquadramento parado durante as peças, troca de plano no quadro exato da emenda (havia um quadro de atraso), cortes que já vinham dentro do bruto tratados como emenda e fechamento só depois da última palavra.
+- 07/dez/2026 · anúncios de dezembro · Victor viu uma lacuna antes de "E isso tem explicação" (B) e chiado no C. A decupagem passou a medir as pausas no áudio (sobraram 5 no B, 2 no C e 1 no D) e o áudio do C e do D ganhou redução de ruído: o chiado agudo caiu de 18 a 21 dB sem a voz perder volume.
