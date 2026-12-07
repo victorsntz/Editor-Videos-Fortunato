@@ -1,0 +1,2 @@
+# Tratamento de áudio (chiado) usado no C e no D
+ffmpeg -i bruto.mov -vn -ac 1 -ar 48000 -af "highpass=f=75,afftdn=nr=24:nf=-40:tn=1,afftdn=nr=10:nf=-50:tn=1" limpo/<clip>.wav
