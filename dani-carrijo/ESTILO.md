@@ -158,12 +158,19 @@ Mesmo esqueleto, enquadrando o rosto no 9:16 a partir do 4K (sobra resolução).
 
 Um take vertical da Dani falando direto, terminando numa chamada ("clique aqui embaixo").
 
-1. **0 a 3 s:** gancho em título grande (Libre Caslon Bold caixa alta, 104 px, uma palavra em itálico terracota) na faixa do meio, sobre o vídeo escurecido de baixo pra cima. Sem legenda enquanto o gancho está na tela.
-2. **Corpo:** troca de plano a cada ~2,5 s (aberto 1,00 · médio 1,12 · fechado até 1,26). Painel de lista ou de número quando ela enumera ou dá um dado, na faixa do meio (acima da legenda, abaixo do rosto). Com painel na tela, zoom no máximo 1,12.
-3. **Chamada:** pílula Vinho com ponto terracota pulsando e seta ↓ apontando pro botão do anúncio, enquanto ela fala a chamada.
-4. **Fechamento:** transição de ondas e cartela Vinho de 2,4 s: "Sua raiz merece atenção.", logo empilhado, @ e `TERAPIA CAPILAR · ARAGUARI`.
+1. **0 a 3 s:** gancho em título grande (Libre Caslon Bold caixa alta, 92 px, uma palavra em itálico terracota), **centralizado**, entre o pescoço e o umbigo, sobre o vídeo escurecido de baixo pra cima. Sem legenda enquanto o gancho está na tela.
+2. **Corpo:** só dois planos, com pouca diferença de zoom: aberto (1,00 a 1,03) e médio (1,10 a 1,13). O bruto vertical é 1080, então zoom maior amolece a imagem e parece outro filtro. Troca em toda emenda e no começo de frase a cada ~2 s. **Com peça na tela o enquadramento fica parado** (só troca se tiver emenda).
+3. **Peças:** pequenas (painel de 600 px de largura) e **centralizadas no eixo da legenda**, entre o pescoço e o umbigo (base em y 1330). Nunca encostando no queixo.
+4. **Chamada:** pílula Vinho centralizada, com ponto terracota pulsando e seta ↓ apontando pro botão do anúncio, enquanto ela fala a chamada.
+5. **Fechamento:** **espera ela terminar de falar.** A onda só começa 0,15 s depois da última palavra, e a imagem dela segura até a onda cobrir. Depois, cartela Vinho de 2,4 s: "Sua raiz merece atenção.", logo empilhado, @ e `TERAPIA CAPILAR · ARAGUARI`.
 
-Layout 1080x1920: legenda a partir de y 1262, 50 px (destaque 58 px na caixinha Vinho), largura de x 60 a 940. Painéis com a base em y 1230, largura 760 px. Logo do canto em x ≤ 940, y 236. Tudo dentro da zona segura (x 60 a 940, y 220 a 1500).
+**Legenda no anúncio:** o fundo da sala é claro, então a legenda inteira vai na caixa Vinho a 84% (cantos de 12 px), 46 px, centralizada, de y 1372 até ~1500. A palavra de destaque fica em Libre Caslon itálico terracota dentro da mesma caixa.
+
+**Sem marca d'água** (logo do canto) no anúncio.
+
+**Corte:** toda emenda tem troca de plano **no mesmo quadro** do corte (um quadro de atraso parece que o vídeo travou). Se o bruto já vier editado (arquivo `copy_…`), os cortes que existem dentro dele também viram emenda. O fim de cada trecho sai da voz, nunca antes da última sílaba.
+
+Tudo dentro da zona segura (x 60 a 940 pros textos, y 220 a 1500).
 
 ## 6. Nunca fazer
 
@@ -207,3 +214,4 @@ Layout 1080x1920: legenda a partir de y 1262, 50 px (destaque 58 px na caixinha 
 - 23/out/2026 · ep. 01 · Feedback: legenda grande demais e com caixa pesada. Caiu de 50 pra 42 px, subiu de 84 pra 132 px da base, o texto branco perdeu a caixa (ficou só sombra fraca) e a caixinha Vinho ficou só na palavra de destaque.
 - 06/dez/2026 · 4 anúncios de dezembro · Criada a receita de anúncio vertical (gancho, painéis na faixa do meio, pílula de chamada, cartela final). Primeiro bruto em HDR: convertido no FFmpeg.
 - 06/dez/2026 · anúncios C e D · O começo do arquivo tinha um estalo baixinho que enganava o detector de voz e deixava meio segundo de silêncio. No início do take, o detector agora só aceita som com pelo menos 20% da força da fala.
+- 07/dez/2026 · anúncios de dezembro · Victor achou os cortes truncados e as peças fora de sinergia com a legenda. Mudou: tudo centralizado, sem marca d'água, legenda inteira na caixa Vinho (fundo claro), peças menores entre o pescoço e o umbigo, zoom só até 1,13, enquadramento parado durante as peças, troca de plano no quadro exato da emenda (havia um quadro de atraso), cortes que já vinham dentro do bruto tratados como emenda e fechamento só depois da última palavra.

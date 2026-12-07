@@ -30,7 +30,9 @@ def face_for(shot):
 for s in shots: s['fx'], s['fy'] = face_for(s)
 
 def crop_for(t):
-    sh = next((s for s in shots if s['s'] <= t < s['e']), shots[-1])
+    # a troca de plano usa a mesma conta de quadro do corte (round(t*FPS)), pra cair exatamente no quadro da emenda
+    n = round(t * FPS)
+    sh = next((s for s in shots if round(s['s'] * FPS) <= n < round(s['e'] * FPS)), shots[-1])
     u = min(1, max(0, (t - sh['s']) / max(0.01, sh['e'] - sh['s']))); u = u * u * (3 - 2 * u)
     z = sh['z0'] + (sh['z1'] - sh['z0']) * u; cw = 1 / z
     cx = 0.5 if sh['kind'] == 'W' else sh['fx']
@@ -58,8 +60,8 @@ if STILLS:                                             # quadros soltos pra revi
     os.makedirs(OUT, exist_ok=True)
     for t in STILLS:
         n = round(t * FPS)
-        if t < DUR:
-            clip, st = src_of(t); p = decode(clip, st, 1); img = np.frombuffer(p.stdout.read(W * H * 3), np.uint8).reshape(H, W, 3); p.wait()
+        if t < DUR + 1.5:
+            clip, st = src_of(min(t, DUR - 0.04)); p = decode(clip, st, 1); img = np.frombuffer(p.stdout.read(W * H * 3), np.uint8).reshape(H, W, 3); p.wait()
             base = frame_out(img, t)
         else: base = np.zeros((H, W, 3), np.uint8)
         cv2.imwrite(f'{OUT}/{X}_{t:05.1f}.png', comp(base, n))
@@ -91,7 +93,7 @@ for gi, g in enumerate(E['segments']):
         enc.stdin.write(comp(frame_out(last, k / FPS), k).tobytes()); nfr += 1
     dec.wait()
     print(f"{X} trecho {gi+1}/{len(E['segments'])} · {nfr}/{NTOT} · {time.strftime('%H:%M:%S')}", flush=True)
-black = np.zeros((H, W, 3), np.uint8)
-for k in range(nfr, NTOT): enc.stdin.write(comp(black, k).tobytes())
+for k in range(nfr, NTOT):                            # depois do último quadro: segura a imagem até a onda cobrir
+    enc.stdin.write(comp(frame_out(last, k / FPS), k).tobytes())
 enc.stdin.close(); enc.wait()
 print('pronto', OUT)

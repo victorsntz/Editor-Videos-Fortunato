@@ -9,5 +9,5 @@ for line in open(sys.argv[2], encoding='utf-8').read().strip().splitlines():
     caps.append({'s': W[first]['s'], 'e': W[i-1]['e'], 'text': txt, 'html': re.sub(r'\*(.+?)\*', r'<em>\1</em>', txt)})
 assert i == len(W), (i, len(W), W[i]['w'])
 for a, b in zip(caps, caps[1:]): a['e'] = b['s'] if b['s'] - a['e'] < 0.6 else a['e'] + 0.25
-caps[-1]['e'] = E['duration']
+caps[-1]['e'] = E.get('speech_end', E['duration']) + 0.25
 json.dump(caps, open(sys.argv[3], 'w'), ensure_ascii=False, indent=1); print(sys.argv[3], len(caps), 'legendas ok')

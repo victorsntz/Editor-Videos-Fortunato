@@ -41,11 +41,14 @@ for r in runs:
     on = onset(s0, s0 + 2.0, THR0 if I == 0 else None)
     if on is not None and on - 0.06 - s0 > 0.10: s0 = round(on - 0.06, 2)
     s1 = snap(r[-1]['e'] + POST, r[-1]['e'] - 0.04, next_s)
-    if J + 1 == len(ws):                                   # fim do take: corta rente ao fim da voz
-        off = offset(r[-1]['s'], s1 + 0.5)
-        if off: s1 = round(min(s1, off + 0.18), 2)
+    # o fim da palavra vem da voz, não do Whisper (que às vezes corta o finalzinho): nunca sair antes da voz acabar
+    off = offset(r[-1]['s'], min(next_s, s1 + 0.6))
+    if off: s1 = round(max(s1, min(off + 0.14, next_s - 0.03)), 2)
+    if r is runs[-1]:                                      # fim do anúncio: segura ela na tela depois da última palavra
+        speech_end = T + (off or s1) - s0
+        s1 = round(min(len(E) / 100 - 0.05, next_s - 0.15, (off or s1) + 0.75), 2)
     segs.append({'clip': k, 'in': round(s0, 3), 'out': round(s1, 3), 't0': round(T, 3)})
     for x in r: words.append({'w': x['w'], 's': round(T + max(0, x['s'] - s0), 3), 'e': round(T + max(x['e'] - s0, max(0, x['s'] - s0) + 0.12), 3), 'clip': k})
     T += s1 - s0
-json.dump({'segments': segs, 'words': words, 'duration': T}, open(out, 'w'), ensure_ascii=False, indent=1)
-print(k, len(segs), 'trechos ·', round(T, 2), 's ·', ' | '.join(f"{g['in']:.2f}-{g['out']:.2f}" for g in segs))
+json.dump({'segments': segs, 'words': words, 'duration': T, 'speech_end': round(speech_end, 3)}, open(out, 'w'), ensure_ascii=False, indent=1)
+print(k, len(segs), 'trechos ·', round(T, 2), 's · fala até', round(speech_end, 2), '·', ' | '.join(f"{g['in']:.2f}-{g['out']:.2f}" for g in segs))
